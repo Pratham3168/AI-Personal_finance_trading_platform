@@ -20,7 +20,7 @@
  *   (GMP is deliberately not part of this shape.)
  */
 const stockProviders = { mock: require('./mockStock'), indianapi: require('./indianapi') };
-const ipoProviders = { mock: require('./mockIpo'), indianapi: require('./indianapi') };
+const ipoProviders = { mock: require('./mockIpo'), indianapi: require('./indianapi'), ipoalerts: require('./ipoalerts') };
 
 function pick(map, name, label) {
   const p = map[name];

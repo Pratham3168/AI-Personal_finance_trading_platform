@@ -51,7 +51,7 @@ router.put('/preferences', prefRules, validate, c.savePreferences);
 router.get('/capacity', c.capacity);
 router.get('/search', [query('q').isString().trim().isLength({ min: 2, max: 40 }).withMessage('q must be 2 to 40 characters')], validate, c.search);
 router.get('/stocks', stocksQuery, validate, c.stocks);
-router.get('/ipos', [query('status').optional().isIn(['open', 'upcoming', 'closed', 'listed', 'all'])], validate, c.ipos);
+router.get('/ipos', [query('status').optional().isIn(['active', 'open', 'upcoming', 'closed', 'listed', 'all'])], validate, c.ipos);
 router.post('/check', aiLimiter, checkRules, validate, c.check);
 router.get('/history', c.history);
 
