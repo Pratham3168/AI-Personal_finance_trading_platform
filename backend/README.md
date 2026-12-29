@@ -28,6 +28,10 @@ After logout, request 5 returns 401 because the token is revoked.
 | POST | /api/auth/login | no | email, password |
 | POST | /api/auth/logout | yes | |
 | GET | /api/auth/me | yes | |
+| PUT | /api/auth/profile | yes | fullName?, phone? |
+| POST | /api/auth/change-password | yes | currentPassword, newPassword |
+| POST | /api/auth/forgot-password | no | email |
+| POST | /api/auth/reset-password | no | email, otp, newPassword |
 
 ## Security built in
 bcrypt password hashing (12 rounds), JWT with unique id, hashed OTPs with 10-min expiry
