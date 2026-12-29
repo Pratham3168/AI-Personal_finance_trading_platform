@@ -68,7 +68,7 @@ exports.verifyOtp = asyncHandler(async (req, res) => {
 
   await user.update({ isVerified: true, otpHash: null, otpExpiresAt: null, otpAttempts: 0 });
 
-  const token = signToken(user.id);
+  const token = signToken(user.id, user.passwordHash);
   setAuthCookie(res, token);
   res.json({ success: true, message: 'Email verified successfully', data: { token, user: user.toSafeJSON() } });
 });
@@ -98,7 +98,7 @@ exports.login = asyncHandler(async (req, res) => {
     });
   }
 
-  const token = signToken(user.id);
+  const token = signToken(user.id, user.passwordHash);
   setAuthCookie(res, token);
   res.json({ success: true, message: 'Login successful', data: { token, user: user.toSafeJSON() } });
 });

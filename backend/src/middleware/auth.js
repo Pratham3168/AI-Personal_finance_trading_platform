@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const { User, RevokedToken } = require('../models');
 const asyncHandler = require('../utils/asyncHandler');
+const { pwVersion } = require('../utils/token');
 
 module.exports = asyncHandler(async (req, res, next) => {
   let token = null;
@@ -24,6 +25,11 @@ module.exports = asyncHandler(async (req, res, next) => {
   const user = await User.findByPk(payload.sub);
   if (!user || !user.isVerified) {
     return res.status(401).json({ success: false, message: 'User not found or not verified' });
+  }
+
+  // The password changed after this token was issued (reset or change): sign this session out
+  if (payload.pv && payload.pv !== pwVersion(user.passwordHash)) {
+    return res.status(401).json({ success: false, message: 'Your password was changed. Please log in again.' });
   }
 
   req.user = user;
